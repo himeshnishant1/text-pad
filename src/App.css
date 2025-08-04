@@ -1,0 +1,143 @@
+p {
+  font-size: 16px;
+  line-height: 16px;
+  margin: 0 0 12px 0;
+}
+
+.editor-wrapper {
+  width: 180mm;
+  height: 240mm;
+  background: white;
+  padding: 5mm;
+  margin: 1px auto;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+  /* overflow: hidden; */
+  break-after: page;
+  page-break-after: always;
+}
+
+.editor-wrapper > div {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.editor-wrapper .ProseMirror {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  border: 1px solid black;
+  /* outline: none; */
+}
+
+.ProseMirror:focus {
+  caret-color: #0077ff; /* Blue blinking cursor */
+}
+
+.ProseMirror p,
+.ProseMirror div {
+  position: relative;
+}
+
+.ProseMirror p::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(0, 119, 255, 0.15);
+  top: 100%;
+  pointer-events: none;
+}
+
+hr[data-page-break] {
+  border: none;
+  border-top: 2px dashed #ccc;
+  margin: 40px 0;
+  position: relative;
+  height: 0;
+}
+
+hr[data-page-break]::after {
+  content: 'Page Break';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff;
+  color: #999;
+  font-size: 12px;
+  padding: 0 8px;
+}
+
+hr[data-page-break].ProseMirror-selectednode {
+  border-color: #0077ff;
+  box-shadow: 0 0 0 2px rgba(0, 119, 255, 0.2);
+}
+
+hr[data-page-break]:hover {
+  border-color: #0077ff;
+  cursor: pointer;
+}
+
+@media print {
+  body {
+    background: none !important;
+  }
+
+  .editor-wrapper {
+    box-shadow: none !important;
+    margin: 0;
+    page-break-after: always;
+  }
+
+  hr[data-page-break] {
+    page-break-after: always;
+    border: none;
+    height: 0;
+    margin: 0;
+  }
+
+  hr[data-page-break]::after {
+    display: none;
+  }
+
+  /* Optional: Hide UI buttons and toolbars */
+  .no-print {
+    display: none !important;
+  }
+}
+
+.main-body{
+    display: flex;
+    display: row;
+}
+
+.main-body .preview{
+    width: 30%;
+}
+
+.div-button{
+    width: 25rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin-top: 1rem;
+    margin-inline: auto;
+}
+
+.div-button button{
+    background-color: #e6e6e6;
+    border: 1px solid gray;
+    width: 40%;
+    padding-inline: 0.5rem;
+    padding-block: 0.2rem;
+    border-radius: 10rem;
+    cursor: pointer;
+}
+
+.div-button button:hover{
+    background-color: #aaaaaa;
+}
